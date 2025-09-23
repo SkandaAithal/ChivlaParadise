@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import { ToastContainer } from "react-toastify";
 import { BASE_URL } from "@/lib/contants";
-
+import { Analytics } from "@vercel/analytics/next";
 const raleway = Raleway({
   subsets: ["latin"],
   variable: "--font-raleway",
@@ -97,6 +97,7 @@ export default function RootLayout({
         <Header />
         {children}
         <ToastContainer />
+        <Analytics />
       </body>
     </html>
   );
