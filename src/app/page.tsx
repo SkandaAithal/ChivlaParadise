@@ -1,6 +1,14 @@
 import HeroBanner from "@/components/HeroBanner";
 import Image from "next/image";
-import { Wifi } from "lucide-react";
+import {
+  Wifi,
+  Sparkles,
+  Waves,
+  Palette,
+  Leaf,
+  Utensils,
+  Megaphone,
+} from "lucide-react";
 import ScrollToOnLoad from "@/components/ScrollToOnLoad";
 import {
   GALLERY_IMAGES,
@@ -39,7 +47,7 @@ export default function Home() {
         <section id="retreat" className="py-16 px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-semibold text-3xl md:text-4xl lg:text-5xl bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text text-transparent drop-shadow-2xl mb-6">
-              Monsoon Magic Meets Inner Healing: A Beachside Retreat in Malvan
+              Disconnect to Reconnect: A Beachside Retreat in Malvan
             </h2>
 
             <p className="text-gray-800 text-lg leading-relaxed mb-4">
@@ -61,63 +69,70 @@ export default function Home() {
             <h3 className="text-2xl md:text-3xl font-semibold text-emerald-900 mb-4">
               What Awaits You
             </h3>
-            <ul className="list-disc pl-6 space-y-3 text-gray-900 leading-relaxed marker:text-emerald-600">
-              <li>
-                <span className="font-semibold">Mindful Experiences</span>:
-                Immerse yourself in the present moment with guided practices
-                designed to cultivate inner peace.
+            <ul className="space-y-3 text-gray-900 leading-relaxed">
+              <li className="flex gap-3">
+                <Sparkles className="w-5 h-5 text-emerald-600 mt-1 shrink-0" />
+                <div>
+                  <span className="font-semibold">Mindful Experiences</span>:
+                  Immerse yourself in the present moment with guided practices
+                  designed to cultivate inner peace.
+                </div>
               </li>
-              <li>
-                <span className="font-semibold">
-                  Guided Meditations by the Sea
-                </span>
-                : Let the ocean&apos;s calming energy deepen your meditative
-                journey and soothe your soul.
+              <li className="flex gap-3">
+                <Waves className="w-5 h-5 text-emerald-600 mt-1 shrink-0" />
+                <div>
+                  <span className="font-semibold">
+                    Guided Meditations by the Sea
+                  </span>
+                  : Let the ocean&apos;s calming energy deepen your meditative
+                  journey and soothe your soul.
+                </div>
               </li>
-              <li>
-                <span className="font-semibold">Dance Therapy</span>: Express,
-                release, and rediscover joy through the liberating power of
-                movement.
+              <li className="flex gap-3">
+                <Palette className="w-5 h-5 text-emerald-600 mt-1 shrink-0" />
+                <div>
+                  <span className="font-semibold">Art &amp; Dance Therapy</span>
+                  : Express, release, and rediscover joy through the liberating
+                  power of movement.
+                </div>
               </li>
-              <li>
-                <span className="font-semibold">
-                  Nature-Based Healing Activities
-                </span>
-                : Engage with the natural elements of Malvan for profound
-                healing and grounding.
+              <li className="flex gap-3">
+                <Leaf className="w-5 h-5 text-emerald-600 mt-1 shrink-0" />
+                <div>
+                  <span className="font-semibold">
+                    Nature-Based Healing Activities
+                  </span>
+                  : Engage with the natural elements of Malvan for profound
+                  healing and grounding.
+                </div>
               </li>
-              <li>
-                <span className="font-semibold">
-                  Delicious Local Cuisine &amp; Soulful Conversations
-                </span>
-                : Nourish your body with wholesome, local flavors and connect
-                with like-minded individuals in meaningful dialogue.
+              <li className="flex gap-3">
+                <Utensils className="w-5 h-5 text-emerald-600 mt-1 shrink-0" />
+                <div>
+                  <span className="font-semibold">
+                    Delicious Local Cuisine &amp; Soulful Conversations
+                  </span>
+                  : Nourish your body with wholesome, local flavors and connect
+                  with like-minded individuals in meaningful dialogue.
+                </div>
               </li>
             </ul>
 
             <div className="my-6">
-              <h4 className="text-xl font-semibold text-emerald-900 mb-2">
-                Dates (Limited Seats – Book Early!)
-              </h4>
-              <p className="text-gray-800">
-                <span className="font-semibold">Batch 1</span>: 22nd-24th August
-                2025
-              </p>
-              <p className="text-gray-800">
-                <span className="font-semibold">Batch 2</span>: 12th-14th
-                September 2025
-              </p>
+              <div className="flex items-center gap-3 w-fit mx-auto rounded-full bg-emerald-100/70 text-emerald-900 px-4 py-2 shadow-sm border border-emerald-200">
+                <Megaphone className="w-5 h-5 text-emerald-700" />
+                <span className="font-semibold">
+                  New batches to be announced soon
+                </span>
+              </div>
             </div>
 
-            <div className="mt-10">
-              <p className="text-emerald-900 font-medium mb-4">
-                Ready to Rejuvenate?
-              </p>
+            <div className="mt-10 mx-auto w-fit">
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-green-900 to-[#009669] text-white px-6 py-3 font-semibold shadow-sm hover:shadow-md transition-all duration-300"
               >
-                Reserve Your Spot Now
+                Contact us for more details
               </Link>
             </div>
           </div>
@@ -142,7 +157,7 @@ export default function Home() {
                 className="object-cover absolute top-0 left-1/2 right-1/2 -translate-x-1/2 -z-10 hidden lg:block"
               />
               <h1 className="font-semibold text-3xl md:text-4xl lg:text-5xl bg-gradient-to-r from-green-900  to-[#009669] bg-clip-text text-transparent drop-shadow-2xl mb-6 w-fit mx-auto text-center">
-                Journey by the Shore
+                Journey by the Sea
               </h1>
               <p className="text-center text-base sm:text-lg max-w-4xl mx-auto font-semibold">
                 Discover Chivla Paradise, your coastal getaway by the Malvan
@@ -159,11 +174,11 @@ export default function Home() {
               <div className="my-8 lg:my-10">
                 <div className="flex  flex-col justify-center items-center">
                   <Image
-                    src="/founder.png"
+                    src="/founder.jpg"
                     alt="Inda Khopkar"
                     height={100}
                     width={100}
-                    className="rounded-full h-40 object-cover w-40 mb-4"
+                    className="rounded-full h-60 object-cover w-60 mb-4"
                   />
                   <h2 className="text-2xl font-semibold">Inda Khopkar</h2>
                   <div className="flex items-center justify-center gap-4 my-4">
@@ -254,10 +269,10 @@ export default function Home() {
                         />
                       </div>
                       <h3 className="font-semibold text-base lg:text-lg text-gray-800 mb-2">
-                        Curated Experience
+                        Generator Backup
                       </h3>
                       <p className="text-gray-600 text-xs lg:text-sm">
-                        Personalized activities and experiences
+                        24/7 power backup for an uninterrupted stay
                       </p>
                     </div>
                   </div>

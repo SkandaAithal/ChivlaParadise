@@ -2,6 +2,7 @@ import React from "react";
 import { SiGmail } from "react-icons/si";
 import { FaWhatsapp } from "react-icons/fa";
 import { FaPhone } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 import Link from "next/link";
 import Map from "@/components/Map";
 import ContactForm from "@/components/ContactForm";
@@ -34,6 +35,14 @@ const ContactPage = () => {
                 <div className="flex gap-8">
                   <Link href={`mailto:${OFFICIAL_EMAIL}`} className="group">
                     <SiGmail className="w-6 h-6 text-red-500 group-hover:scale-110 transition-transform" />
+                  </Link>
+                  <Link
+                    href="https://www.instagram.com/chivlaparadisebythesea/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group"
+                  >
+                    <FaInstagram className="w-6 h-6 text-pink-500 group-hover:scale-110 transition-transform" />
                   </Link>
                   <Link
                     href="https://wa.me/918291130446"

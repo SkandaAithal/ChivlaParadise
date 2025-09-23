@@ -30,6 +30,8 @@ const formSchema = z.object({
       "Please enter a valid Indian phone number (10 digits starting with 6, 7, 8, or 9)"
     ),
   message: z.string().min(1, "Please enter your message"),
+  checkIn: z.string().optional(),
+  checkOut: z.string().optional(),
 });
 
 const ContactForm = () => {
@@ -42,9 +44,12 @@ const ContactForm = () => {
       email: "",
       phone: "",
       message: "",
+      checkIn: "",
+      checkOut: "",
     },
   });
   const formRef = useRef<HTMLFormElement>(null);
+  const today = new Date().toISOString().split("T")[0];
 
   useEffect(() => {
     if (searchParams.get("success") === "true") {
@@ -109,6 +114,7 @@ const ContactForm = () => {
                   <FormControl>
                     <Input
                       placeholder="Enter your name"
+                      autoComplete="name"
                       {...field}
                       className=""
                     />
@@ -117,40 +123,88 @@ const ContactForm = () => {
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="">Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Enter your email"
-                      {...field}
-                      className=""
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-400" />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="">Phone Number</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Enter your phone number"
-                      {...field}
-                      className=""
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-400" />
-                </FormItem>
-              )}
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="">Email</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        required
+                        placeholder="Enter your email"
+                        autoComplete="email"
+                        {...field}
+                        className=""
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-400" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="">Phone Number</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="tel"
+                        required
+                        pattern="^(\\+91[\\-\\s]?)?[6789]\\d{9}$"
+                        title="Indian phone number: 10 digits starting with 6, 7, 8, or 9 (optionally prefixed by +91)"
+                        placeholder="Enter your phone number"
+                        autoComplete="tel"
+                        {...field}
+                        className=""
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-400" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="checkIn"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="">Check-in Date</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="date"
+                        placeholder="Select check-in date"
+                        min={today}
+                        {...field}
+                        className=""
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-400" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="checkOut"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="">Check-out Date</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="date"
+                        placeholder="Select check-out date"
+                        min={form.watch("checkIn") || today}
+                        {...field}
+                        className=""
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-400" />
+                  </FormItem>
+                )}
+              />
+            </div>
             <FormField
               control={form.control}
               name="message"
@@ -168,12 +222,17 @@ const ContactForm = () => {
                 </FormItem>
               )}
             />
-            <Button
-              type="submit"
-              className="w-fit bg-gradient-to-r from-green-900 to-[#009669] text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 !h-auto"
-            >
-              Send Message
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                type="submit"
+                className="w-full sm:w-fit bg-gradient-to-r from-green-900 to-[#009669] text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 !h-auto"
+              >
+                Send Query
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                We respect your privacy and never share your details.
+              </p>
+            </div>
           </form>
         </Form>
       </CardContent>
