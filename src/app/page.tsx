@@ -39,6 +39,12 @@ function getRelativeTime(date: Date): string {
 }
 
 export default function Home() {
+  const HONEYCOMB_IMAGES = [
+    ...PROPERTY_IMAGES.slice(0, 5),
+    ...RESTAURANT_IMAGES.slice(0, 2),
+    ...GALLERY_IMAGES.slice(0, 3),
+  ];
+
   return (
     <main className="relative min-h-screen">
       <ScrollToOnLoad />
@@ -402,21 +408,21 @@ export default function Home() {
             </p>
 
             <div className="gallery place-content-center px-2 sm:px-4 grid">
-              {GALLERY_IMAGES.map((image) => (
+              {HONEYCOMB_IMAGES.map((image) => (
                 <Image
                   src={image}
                   alt="Gallery"
                   key={image}
                   height={400}
                   width={400}
-                  className="w-full h-auto"
+                  className="w-full h-auto hover:scale-[1.03] transition-all duration-300"
                 />
               ))}
             </div>
 
             <div className="block md:hidden">
               <Scroller>
-                {GALLERY_IMAGES.map((image) => (
+                {HONEYCOMB_IMAGES.map((image) => (
                   <Image
                     src={image}
                     alt="Gallery"
