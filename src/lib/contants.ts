@@ -9,7 +9,6 @@ export const PROPERTY_IMAGES = [
   "/property/property-1.jpg",
   "/property/property-2.jpg",
   "/property/property-3.jpg",
-  "/property/property-4.jpg",
   "/property/property-5.jpg",
   "/property/property-6.jpg",
   "/property/property-7.jpg",

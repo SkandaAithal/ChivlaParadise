@@ -19,20 +19,33 @@ import { BASE_URL, OFFICIAL_EMAIL } from "@/lib/contants";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
 
-const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  phone: z
-    .string()
-    .min(1, "Phone number is required")
-    .regex(
-      /^(\+91[\-\s]?)?[6789]\d{9}$/,
-      "Please enter a valid Indian phone number (10 digits starting with 6, 7, 8, or 9)"
-    ),
-  message: z.string().min(1, "Please enter your message"),
-  checkIn: z.string().optional(),
-  checkOut: z.string().optional(),
-});
+const formSchema = z
+  .object({
+    name: z.string().min(2, "Name must be at least 2 characters"),
+    email: z.string().email("Please enter a valid email address"),
+    phone: z
+      .string()
+      .min(1, "Phone number is required")
+      .regex(
+        /^(\+91[\-\s]?)?[0-9]{10}$/,
+        "Please enter a valid 10-digit phone number"
+      ),
+    message: z.string().min(1, "Please enter your message"),
+    checkIn: z.string().min(1, "Check-in date is required"),
+    checkOut: z.string().min(1, "Check-out date is required"),
+  })
+  .refine(
+    (data) => {
+      if (data.checkIn && data.checkOut) {
+        return new Date(data.checkOut) > new Date(data.checkIn);
+      }
+      return true;
+    },
+    {
+      message: "Check-out date must be after check-in date",
+      path: ["checkOut"],
+    }
+  );
 
 const ContactForm = () => {
   const searchParams = useSearchParams();
@@ -133,7 +146,6 @@ const ContactForm = () => {
                     <FormControl>
                       <Input
                         type="email"
-                        required
                         placeholder="Enter your email"
                         autoComplete="email"
                         {...field}
@@ -153,9 +165,6 @@ const ContactForm = () => {
                     <FormControl>
                       <Input
                         type="tel"
-                        required
-                        pattern="^(\\+91[\\-\\s]?)?[6789]\\d{9}$"
-                        title="Indian phone number: 10 digits starting with 6, 7, 8, or 9 (optionally prefixed by +91)"
                         placeholder="Enter your phone number"
                         autoComplete="tel"
                         {...field}
@@ -171,7 +180,7 @@ const ContactForm = () => {
                 name="checkIn"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="">Check-in Date</FormLabel>
+                    <FormLabel className="">Check-in Date *</FormLabel>
                     <FormControl>
                       <Input
                         type="date"
@@ -190,7 +199,7 @@ const ContactForm = () => {
                 name="checkOut"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="">Check-out Date</FormLabel>
+                    <FormLabel className="">Check-out Date *</FormLabel>
                     <FormControl>
                       <Input
                         type="date"

@@ -8,6 +8,7 @@ import {
   Leaf,
   Utensils,
   Megaphone,
+  Heart,
 } from "lucide-react";
 import ScrollToOnLoad from "@/components/ScrollToOnLoad";
 import {
@@ -61,13 +62,6 @@ export default function Home() {
               beauty of the Konkan coast. Join us for a transformative 2-day
               beachside healing retreat at the tranquil Chivla Paradise in
               Malvan.
-            </p>
-            <p className="text-gray-800 leading-relaxed">
-              Imagine: the gentle embrace of monsoon rains, the calming rhythm
-              of ocean waves, and the rejuvenating power of nature harmonizing
-              to uplift your spirit. This isn&apos;t just a getaway; it&apos;s a
-              sacred space to reconnect with your innermost self and emerge
-              lighter, freer, and full of life.
             </p>
 
             <div className="h-px bg-gradient-to-r from-transparent via-emerald-300 to-transparent my-8" />
@@ -166,17 +160,16 @@ export default function Home() {
                 Journey by the Sea
               </h1>
               <p className="text-center text-base sm:text-lg max-w-4xl mx-auto font-semibold">
-                Discover Chivla Paradise, your coastal getaway by the Malvan
-                shore. Spacious rooms, breathtaking views, and unmatched service
-                create the perfect setting for relaxation.
+                Discover your Paradise right on Chivla Beach! Our hotel offers
+                cozy, modern stays by the sea, where you can enjoy stunning
+                sunsets and the soothing rhythm of the waves. Our commitment to
+                genuine hospitality sets us apart; our dedicated staff ensures
+                every detail is met with a warm smile and personalized service.
+                With warm, dedicated hospitality and spotless rooms, we ensure a
+                truly comfortable and memorable coastal retreat. Ideal for
+                families, friends, couples and anyone who seeks tranquility.
               </p>
-              <p className="text-center text-base sm:text-lg max-w-4xl mx-auto font-semibold mt-4">
-                Our team knows that travelling can be exhausting, and will do
-                their best to make your stay easy and satisfying. Take a look at
-                our site to find out more about our rooms, food and amenities,
-                and get in touch if there&apos;s anything else we can help you
-                with. We look forward to welcoming you soon!
-              </p>
+
               <div className="my-8 lg:my-10">
                 <div className="flex  flex-col justify-center items-center">
                   <Image
@@ -205,15 +198,15 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="text-center text-base sm:text-lg max-w-4xl mx-auto font-semibold">
-                  I am the founder of Chivla Paradise, a serene beachside
-                  retreat in Malvan, where I blend hospitality with healing
-                  through immersive wellness experiences. I am an
-                  internationally certified NLP Trainer and Life Coach dedicated
-                  to helping people unlock their fullest potential. With
-                  corporate experience, expertise in personal growth, and a
-                  passion for dance and movement therapy, I inspire
-                  transformation by guiding individuals to reconnect with their
-                  authentic selves.
+                  I am the owner of Chivla Paradise, a serene beachside hotel on
+                  Malvan’s Chivla Beach. With an MBA in Hospitality and
+                  experience at renowned brands like the Taj Hotels, I bring a
+                  strong foundation in creating memorable guest experiences.
+                  Alongside this, I am a certified NLP trainer, passionate about
+                  personal growth and well-being. At Chivla Paradise, my vision
+                  is to blend world-class hospitality with wellness retreats
+                  offering guests not just relaxation by the sea, but also
+                  meaningful experiences that inspire inner balance and renewal.
                 </p>
               </div>
 
@@ -222,7 +215,7 @@ export default function Home() {
                   Amenities
                 </h1>
 
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6 max-w-7xl mx-auto px-2 lg:px-4">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 max-w-7xl mx-auto px-2 lg:px-4">
                   <div className="bg-white rounded-xl p-4 lg:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
                     <div className="flex flex-col items-center text-center">
                       <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-3 lg:p-4 rounded-full mb-3 lg:mb-4">
@@ -238,7 +231,7 @@ export default function Home() {
                         In-House Restaurant
                       </h3>
                       <p className="text-gray-600 text-xs lg:text-sm">
-                        Delicious local and international cuisine
+                        Delicious local cuisine
                       </p>
                     </div>
                   </div>
@@ -313,6 +306,23 @@ export default function Home() {
                       </h3>
                       <p className="text-gray-600 text-xs lg:text-sm">
                         High-speed internet access
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-xl p-4 lg:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="bg-gradient-to-br from-pink-50 to-pink-100 p-3 lg:p-4 rounded-full mb-3 lg:mb-4">
+                        <Heart
+                          size={48}
+                          className="w-12 h-12 lg:w-15 lg:h-15"
+                        />
+                      </div>
+                      <h3 className="font-semibold text-base lg:text-lg text-gray-800 mb-2">
+                        Pet-friendly
+                      </h3>
+                      <p className="text-gray-600 text-xs lg:text-sm">
+                        Bring your furry friends along
                       </p>
                     </div>
                   </div>
