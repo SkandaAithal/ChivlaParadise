@@ -1,33 +1,32 @@
 "use client";
-import { motion } from "framer-motion";
-import React from "react";
-
+import { BedDouble, Info, Palmtree, Phone } from "lucide-react";
+import { motion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
 import { Autoplay, EffectCoverflow } from "swiper/modules";
 import { SwiperSlide } from "swiper/react";
-import Image from "next/image";
 import { CAROUSEL_IMAGES } from "@/lib/contants";
 import { FloatingPaths } from "./FloatingPaths";
 import SwiperComponent from "./SwiperComponent";
-import Link from "next/link";
-import { Palmtree, Info, BedDouble, Phone } from "lucide-react";
 
 const HeroBanner = () => {
   const images = [...CAROUSEL_IMAGES, ...CAROUSEL_IMAGES];
   const initialSlideIndex = Math.floor(images.length / 2);
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0 min-h-screen overflow-hidden translate-y-20 md:translate-y-0">
+      <div className="absolute inset-0 min-h-screen translate-y-20 overflow-hidden md:translate-y-0">
         <FloatingPaths position={1} />
         <FloatingPaths position={-1} />
       </div>
-      <div className="bg-gradient-to-tr from-yellow-200 via-yellow-50 via-50% to-white grid grid-cols-1 place-content-center gap-10 md:gap-14 layout !pt-28 !pb-20">
-        <div className="flex justify-center flex-col items-center relative z-10">
-          <h1 className="text-5xl lg:text-6xl drop-shadow-2xl font-semibold text-center">
+      <div className="layout grid grid-cols-1 place-content-center gap-10 bg-gradient-to-tr from-yellow-200 via-yellow-50 via-50% to-white !pt-28 !pb-20 md:gap-14">
+        <div className="relative z-10 flex flex-col items-center justify-center">
+          <h1 className="text-center text-5xl font-semibold drop-shadow-2xl lg:text-6xl">
             {"Chivla Paradise".split(" ").map((word, wordIndex) => (
-              <span key={wordIndex} className="inline-block mr-4 last:mr-0">
+              <span key={word} className="mr-4 inline-block last:mr-0">
                 {word.split("").map((letter, letterIndex) => (
                   <motion.span
-                    key={`${wordIndex}-${letterIndex}`}
+                    // biome-ignore lint/suspicious/noArrayIndexKey: letters of a fixed title repeat, so position is the identity
+                    key={`${word}-${letterIndex}`}
                     initial={{ y: 100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{
@@ -36,7 +35,7 @@ const HeroBanner = () => {
                       stiffness: 150,
                       damping: 25,
                     }}
-                    className="inline-block text-[#009669] "
+                    className="inline-block text-[#009669]"
                   >
                     {letter}
                   </motion.span>
@@ -45,24 +44,24 @@ const HeroBanner = () => {
             ))}
           </h1>
 
-          <p className="text-green-900 text-xl md:text-3xl font-semibold drop-shadow-lg">
+          <p className="text-xl font-semibold text-green-900 drop-shadow-lg md:text-3xl">
             Scenic Comfort by the Malvan Coast
           </p>
 
           <div className="mt-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 max-w-7xl mx-auto px-2 lg:px-4">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-2 lg:grid-cols-4 lg:gap-4 lg:px-4">
               <Link
                 href="#retreat"
-                className="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 border border-gray-100"
+                className="transform rounded-xl border border-gray-100 bg-white p-4 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 p-2 lg:p-3 rounded-full mb-3 lg:mb-4">
-                    <Palmtree className="w-10 h-10 text-emerald-600" />
+                  <div className="mb-3 rounded-full bg-gradient-to-br from-emerald-50 to-emerald-100 p-2 lg:mb-4 lg:p-3">
+                    <Palmtree className="h-10 w-10 text-emerald-600" />
                   </div>
-                  <h3 className="font-semibold text-sm lg:text-base text-gray-800 mb-1">
+                  <h3 className="mb-1 text-sm font-semibold text-gray-800 lg:text-base">
                     Retreat
                   </h3>
-                  <p className="text-gray-600 text-xs lg:text-sm">
+                  <p className="text-xs text-gray-600 lg:text-sm">
                     Find your perfect escape
                   </p>
                 </div>
@@ -70,16 +69,16 @@ const HeroBanner = () => {
 
               <Link
                 href="#about"
-                className="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 border border-gray-100"
+                className="transform rounded-xl border border-gray-100 bg-white p-4 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-2 lg:p-3 rounded-full mb-3 lg:mb-4">
-                    <Info className="w-10 h-10 text-blue-600" />
+                  <div className="mb-3 rounded-full bg-gradient-to-br from-blue-50 to-blue-100 p-2 lg:mb-4 lg:p-3">
+                    <Info className="h-10 w-10 text-blue-600" />
                   </div>
-                  <h3 className="font-semibold text-sm lg:text-base text-gray-800 mb-1">
+                  <h3 className="mb-1 text-sm font-semibold text-gray-800 lg:text-base">
                     About us
                   </h3>
-                  <p className="text-gray-600 text-xs lg:text-sm">
+                  <p className="text-xs text-gray-600 lg:text-sm">
                     Learn our story
                   </p>
                 </div>
@@ -87,16 +86,16 @@ const HeroBanner = () => {
 
               <Link
                 href="#amenities"
-                className="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 border border-gray-100"
+                className="transform rounded-xl border border-gray-100 bg-white p-4 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-2 lg:p-3 rounded-full mb-3 lg:mb-4">
-                    <BedDouble className="w-10 h-10 text-purple-600" />
+                  <div className="mb-3 rounded-full bg-gradient-to-br from-purple-50 to-purple-100 p-2 lg:mb-4 lg:p-3">
+                    <BedDouble className="h-10 w-10 text-purple-600" />
                   </div>
-                  <h3 className="font-semibold text-sm lg:text-base text-gray-800 mb-1">
+                  <h3 className="mb-1 text-sm font-semibold text-gray-800 lg:text-base">
                     Amenities
                   </h3>
-                  <p className="text-gray-600 text-xs lg:text-sm">
+                  <p className="text-xs text-gray-600 lg:text-sm">
                     Explore our amenities
                   </p>
                 </div>
@@ -104,16 +103,16 @@ const HeroBanner = () => {
 
               <Link
                 href="/contact"
-                className="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 border border-gray-100"
+                className="transform rounded-xl border border-gray-100 bg-white p-4 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="bg-gradient-to-br from-rose-50 to-rose-100 p-2 lg:p-3 rounded-full mb-3 lg:mb-4">
-                    <Phone className="w-10 h-10 text-rose-600" />
+                  <div className="mb-3 rounded-full bg-gradient-to-br from-rose-50 to-rose-100 p-2 lg:mb-4 lg:p-3">
+                    <Phone className="h-10 w-10 text-rose-600" />
                   </div>
-                  <h3 className="font-semibold text-sm lg:text-base text-gray-800 mb-1">
+                  <h3 className="mb-1 text-sm font-semibold text-gray-800 lg:text-base">
                     Contact us
                   </h3>
-                  <p className="text-gray-600 text-xs lg:text-sm">
+                  <p className="text-xs text-gray-600 lg:text-sm">
                     We&apos;d love to help
                   </p>
                 </div>
@@ -122,7 +121,7 @@ const HeroBanner = () => {
           </div>
         </div>
 
-        <div className="flex justify-center w-full mask max-w-4xl mx-auto">
+        <div className="mask mx-auto flex w-full max-w-4xl justify-center">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -162,8 +161,9 @@ const HeroBanner = () => {
               {images.map((image, index) => {
                 return (
                   <SwiperSlide
+                    // biome-ignore lint/suspicious/noArrayIndexKey: images are duplicated for the loop, so the same src appears twice
                     key={index}
-                    className="grid place-content-center relative transition-all duration-700 ease-in-out"
+                    className="relative grid place-content-center transition-all duration-700 ease-in-out"
                   >
                     <motion.div
                       initial={{ opacity: 0, scale: 0.8 }}

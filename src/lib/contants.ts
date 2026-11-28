@@ -40,3 +40,13 @@ export const GALLERY_IMAGES = [
 
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 export const OFFICIAL_EMAIL = "chivlaparadise@gmail.com";
+export const PHONE_NUMBER = "+918291130446";
+export const WHATSAPP_URL = "https://wa.me/918291130446";
+export const INSTAGRAM_URL =
+  "https://www.instagram.com/chivlaparadisebythesea/";
+export const CONTACT_PAGE = "/contact";
+export const TIME_ZONE = "Asia/Kolkata";
+
+const LOCATION = "16.0659004,73.4638758";
+export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${LOCATION}&z=15&output=embed`;
+export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${LOCATION}`;

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Raleway } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import { ToastContainer } from "react-toastify";
-import { BASE_URL } from "@/lib/contants";
 import { Analytics } from "@vercel/analytics/next";
+import Header from "@/components/Header";
+import { Toaster } from "@/components/ui/sonner";
+import { BASE_URL } from "@/lib/contants";
+
 const raleway = Raleway({
   subsets: ["latin"],
   variable: "--font-raleway",
@@ -92,11 +93,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${raleway.variable} antialiased max-w-[1780px] mx-auto`}
+        className={`${raleway.variable} mx-auto max-w-[1780px] antialiased`}
       >
         <Header />
         {children}
-        <ToastContainer />
+        <Toaster />
         <Analytics />
       </body>
     </html>

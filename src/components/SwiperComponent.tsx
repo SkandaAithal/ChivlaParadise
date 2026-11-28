@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { Swiper, SwiperProps } from "swiper/react";
+import type React from "react";
+import { Swiper, type SwiperProps } from "swiper/react";
 
 import "swiper/css";
 import "swiper/css/navigation";

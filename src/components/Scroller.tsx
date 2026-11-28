@@ -1,5 +1,6 @@
 "use client";
-import React, { ReactNode, useEffect, useRef } from "react";
+import type React from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
 interface ScrollerProps {
   children: ReactNode;
@@ -24,7 +25,7 @@ const Scroller: React.FC<ScrollerProps> = ({
       scroller.setAttribute("data-animated", "true");
 
       const scrollerInner = scroller.querySelector(
-        ".scroller__inner"
+        ".scroller__inner",
       ) as HTMLDivElement;
       if (scrollerInner) {
         const scrollerItems = scrollerInner.children;
@@ -58,8 +59,7 @@ const Scroller: React.FC<ScrollerProps> = ({
         }
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [baseSpeed, onHoverStop, scrollerRef.current]);
+  }, [baseSpeed, onHoverStop]);
 
   return (
     <div

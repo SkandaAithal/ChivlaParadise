@@ -1,5 +1,4 @@
 import Image from "next/image";
-import React from "react";
 
 const Loader = () => {
   return (
@@ -14,6 +13,7 @@ const Loader = () => {
           className="animate-pulse"
         />
         <svg
+          aria-hidden="true"
           className="pl"
           viewBox="0 0 64 64"
           width="64px"

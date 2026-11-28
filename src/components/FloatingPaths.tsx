@@ -1,7 +1,31 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+
+const PATH_COUNT = 36;
+const OPACITY_KEYFRAMES = [0.3, 0.8, 0.2, 0.6, 0.1, 0.4, 0.05, 0.3];
+const OPACITY_TIMES = [0, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 1];
+const PATH_KEYFRAMES = [0.3, 1, 0.3];
+const PATH_OFFSET_KEYFRAMES = [0, 1, 0];
+
+const getPaths = (position: number) =>
+  Array.from({ length: PATH_COUNT }, (_, i) => {
+    const shift = i * 5 * position;
+    const strokeOpacity = 0.1 + i * 0.03;
+
+    return {
+      id: i,
+      d: `M-${380 - shift} -${189 + i * 6}C-${380 - shift} -${189 + i * 6} -${
+        312 - shift
+      } ${216 - i * 6} ${152 - shift} ${343 - i * 6}C${616 - shift} ${
+        470 - i * 6
+      } ${684 - shift} ${875 - i * 6} ${684 - shift} ${875 - i * 6}`,
+      width: 0.5 + i * 0.03,
+      strokeOpacity: OPACITY_KEYFRAMES.map((value) => value * strokeOpacity),
+      duration: 20 + ((i * 7) % 10),
+    };
+  });
 
 export function FloatingPaths({
   position,
@@ -10,23 +34,12 @@ export function FloatingPaths({
   position: number;
   className?: string;
 }) {
-  const paths = Array.from({ length: 36 }, (_, i) => ({
-    id: i,
-    d: `M-${380 - i * 5 * position} -${189 + i * 6}C-${
-      380 - i * 5 * position
-    } -${189 + i * 6} -${312 - i * 5 * position} ${216 - i * 6} ${
-      152 - i * 5 * position
-    } ${343 - i * 6}C${616 - i * 5 * position} ${470 - i * 6} ${
-      684 - i * 5 * position
-    } ${875 - i * 6} ${684 - i * 5 * position} ${875 - i * 6}`,
-    color: `rgba(255,255,255,${0.1 + i * 0.03})`,
-    width: 0.5 + i * 0.03,
-  }));
+  const paths = getPaths(position);
 
   return (
-    <div className="absolute inset-0">
+    <div className="pointer-events-none absolute inset-0">
       <svg
-        className={cn("w-full h-full", className)}
+        className={cn("h-full w-full", className)}
         viewBox="0 0 696 316"
         fill="none"
       >
@@ -37,18 +50,22 @@ export function FloatingPaths({
             d={path.d}
             stroke="currentColor"
             strokeWidth={path.width}
-            strokeOpacity={0.1 + path.id * 0.03}
-            initial={{ pathLength: 0.3, opacity: 0.6 }}
+            initial={{ pathLength: 0.3, strokeOpacity: path.strokeOpacity[0] }}
             animate={{
-              pathLength: [0.3, 1, 0.3],
-              opacity: [0.3, 0.8, 0.2, 0.6, 0.1, 0.4, 0.05, 0.3],
-              pathOffset: [0, 1, 0],
+              pathLength: PATH_KEYFRAMES,
+              pathOffset: PATH_OFFSET_KEYFRAMES,
+              strokeOpacity: path.strokeOpacity,
             }}
             transition={{
-              duration: 20 + Math.random() * 10,
+              duration: path.duration,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut",
-              times: [0, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 1],
+              strokeOpacity: {
+                duration: path.duration,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+                times: OPACITY_TIMES,
+              },
             }}
           />
         ))}

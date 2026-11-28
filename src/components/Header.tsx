@@ -1,17 +1,11 @@
 "use client";
 
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -35,7 +29,7 @@ const Header = () => {
       },
       { title: "Contact Us", href: "/contact" },
     ],
-    []
+    [],
   );
 
   const desktopNavRef = useRef<HTMLDivElement | null>(null);
@@ -127,9 +121,9 @@ const Header = () => {
   useEffect(() => {
     const raf = requestAnimationFrame(updateUnderline);
     return () => cancelAnimationFrame(raf);
-  }, [activeSection, pathname, isHomePage, updateUnderline]);
+  }, [updateUnderline]);
 
-  // Smooth scroll to hash targets after cross-page navigation
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run the hash scroll on every route change
   useEffect(() => {
     const hash = typeof window !== "undefined" ? window.location.hash : "";
     if (!hash || hash.length < 2) return;
@@ -186,15 +180,16 @@ const Header = () => {
     return false;
   };
 
-  const DesktopLink = ({
-    item,
-  }: {
-    item: { title: string; href: string; sectionId?: string };
+  const renderDesktopLink = (item: {
+    title: string;
+    href: string;
+    sectionId?: string;
   }) => {
     const active = isItemActive(item);
 
     return (
       <div
+        key={item.title}
         ref={(el) => {
           itemRefs.current[item.title] = el;
         }}
@@ -213,7 +208,7 @@ const Header = () => {
               }
             }
           }}
-          className={`relative px-0.5 text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 ${
+          className={`relative px-0.5 font-medium text-gray-700 transition-colors duration-200 hover:text-gray-900 ${
             active ? "text-gray-900" : ""
           }`}
         >
@@ -223,17 +218,15 @@ const Header = () => {
     );
   };
 
-  const MobileLink = ({
-    item,
-    index,
-  }: {
-    item: { title: string; href: string; sectionId?: string };
-    index: number;
-  }) => {
+  const renderMobileLink = (
+    item: { title: string; href: string; sectionId?: string },
+    index: number,
+  ) => {
     const active = isItemActive(item);
 
     return (
       <motion.div
+        key={item.title}
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -20 }}
@@ -258,8 +251,8 @@ const Header = () => {
             }
             setIsMobileMenuOpen(false);
           }}
-          className={`block px-4 py-3 text-gray-700 hover:text-gray-900 font-medium transition-all duration-300 transform hover:translate-x-2 hover:bg-gray-50 rounded-lg ${
-            active ? "text-gray-900 bg-gray-50" : ""
+          className={`block transform rounded-lg px-4 py-3 font-medium text-gray-700 transition-all duration-300 hover:translate-x-2 hover:bg-gray-50 hover:text-gray-900 ${
+            active ? "bg-gray-50 text-gray-900" : ""
           }`}
         >
           {item.title}
@@ -267,7 +260,7 @@ const Header = () => {
         {active && (
           <motion.div
             layoutId="mobile-active-indicator"
-            className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-yellow-50 to-yellow-400 rounded-full"
+            className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-gradient-to-r from-yellow-50 to-yellow-400"
             initial={false}
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
           />
@@ -278,7 +271,7 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 z-50 w-full">
-      <nav className="w-full px-8 bg-white border border-white/30 shadow-lg rounded-b-4xl flex items-center justify-between relative z-10">
+      <nav className="relative z-10 flex w-full items-center justify-between rounded-b-4xl border border-white/30 bg-white px-8 shadow-lg">
         <Link href="/" className="pb-2">
           <Image
             src="/chivla-paradise-logo.png"
@@ -291,11 +284,9 @@ const Header = () => {
 
         <div
           ref={desktopNavRef}
-          className="hidden lg:flex items-center space-x-8 relative"
+          className="relative hidden items-center space-x-8 lg:flex"
         >
-          {navigationItems.map((item) => (
-            <DesktopLink key={item.title} item={item} />
-          ))}
+          {navigationItems.map(renderDesktopLink)}
 
           <motion.div
             aria-hidden
@@ -307,16 +298,18 @@ const Header = () => {
               damping: 40,
               mass: 0.6,
             }}
-            className="absolute bottom-0 h-0.5 bg-gradient-to-r from-yellow-50 to-yellow-400 rounded-full"
+            className="absolute bottom-0 h-0.5 rounded-full bg-gradient-to-r from-yellow-50 to-yellow-400"
             style={{ left: underline.left, width: underline.width }}
           />
         </div>
 
         <div className="lg:hidden">
-          <div
+          <button
+            type="button"
             onClick={() => setIsMobileMenuOpen((o) => !o)}
-            className="text-gray-700 hover:text-gray-900 transition-colors duration-200"
+            className="cursor-pointer text-gray-700 transition-colors duration-200 hover:text-gray-900"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
           >
             <AnimatePresence mode="wait">
               {isMobileMenuOpen ? (
@@ -341,7 +334,7 @@ const Header = () => {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </button>
         </div>
       </nav>
 
@@ -355,14 +348,14 @@ const Header = () => {
               duration: 0.4,
               ease: "easeOut",
             }}
-            className="lg:hidden absolute top-0 left-0 right-0 bg-white border-b border-gray-200 shadow-xl rounded-b-4xl"
+            className="absolute top-0 right-0 left-0 rounded-b-4xl border-b border-gray-200 bg-white shadow-xl lg:hidden"
             style={{
               paddingTop: "5rem",
               marginTop: "-1rem",
             }}
           >
             <motion.div
-              className="px-8 py-6 space-y-2"
+              className="space-y-2 px-8 py-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{
@@ -370,9 +363,7 @@ const Header = () => {
                 delay: 0.2,
               }}
             >
-              {navigationItems.map((item, index) => (
-                <MobileLink key={item.title} item={item} index={index} />
-              ))}
+              {navigationItems.map(renderMobileLink)}
             </motion.div>
           </motion.div>
         )}

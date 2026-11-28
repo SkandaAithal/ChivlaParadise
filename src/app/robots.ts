@@ -1,6 +1,7 @@
 // app/robots.ts
-import { BASE_URL } from "@/lib/contants";
+
 import type { MetadataRoute } from "next";
+import { BASE_URL } from "@/lib/contants";
 
 export default function robots(): MetadataRoute.Robots {
   const base = BASE_URL || "";

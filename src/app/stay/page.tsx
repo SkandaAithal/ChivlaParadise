@@ -1,14 +1,15 @@
 "use client";
 
-import { FloatingPaths } from "@/components/FloatingPaths";
-import React from "react";
 import Image from "next/image";
-import SwiperComponent from "@/components/SwiperComponent";
-import { SwiperSlide } from "swiper/react";
+import React from "react";
 import type { Swiper as SwiperType } from "swiper";
-import { PROPERTY_IMAGES } from "@/lib/contants";
-import { Button } from "@/components/ui/button";
 import { Autoplay } from "swiper/modules";
+import { SwiperSlide } from "swiper/react";
+import { FloatingPaths } from "@/components/FloatingPaths";
+import SwiperComponent from "@/components/SwiperComponent";
+import { Button } from "@/components/ui/button";
+import { PROPERTY_IMAGES } from "@/lib/contants";
+
 const StayPage = () => {
   const [activeIndex, setActiveIndex] = React.useState<number>(0);
   const swiperRef = React.useRef<SwiperType | null>(null);
@@ -18,27 +19,27 @@ const StayPage = () => {
       "/restaurant/restaurant-1.jpg",
       "/restaurant/restaurant-2.jpg",
     ],
-    []
+    [],
   );
   const visibleIndices = React.useMemo(() => {
     const total = images.length;
     if (total <= 5) return images.map((_, i) => i);
     const offsets = [-2, -1, 0, 1, 2];
     return offsets.map((offset) => (activeIndex + offset + total) % total);
-  }, [activeIndex, images.length]);
+  }, [activeIndex, images]);
 
   return (
     <main className="relative min-h-screen">
-      <div className="absolute inset-0 overflow-hidden translate-y-20 md:translate-y-0">
+      <div className="absolute inset-0 translate-y-20 overflow-hidden md:translate-y-0">
         <FloatingPaths position={1} />
         <FloatingPaths position={-4} />
       </div>
-      <div className="bg-gradient-to-bl from-yellow-200 via-yellow-50 via-50% to-white min-h-screen layout !pt-28">
-        <h1 className="font-semibold text-4xl lg:text-5xl bg-gradient-to-r from-green-900  to-[#009669] bg-clip-text text-transparent drop-shadow-2xl mb-6 w-fit mx-auto text-center translate-y-5">
+      <div className="layout min-h-screen bg-gradient-to-bl from-yellow-200 via-yellow-50 via-50% to-white !pt-28">
+        <h1 className="mx-auto mb-6 w-fit translate-y-5 bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text text-center text-4xl font-semibold text-transparent drop-shadow-2xl lg:text-5xl">
           Stay at Chivla Paradise
         </h1>
 
-        <div className="max-w-5xl mx-auto w-full !pt-8">
+        <div className="mx-auto w-full max-w-5xl !pt-8">
           <div className="relative">
             <SwiperComponent
               slidesPerView={1.3}
@@ -60,26 +61,26 @@ const StayPage = () => {
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
                 setActiveIndex(
-                  (swiper as SwiperType).realIndex ?? swiper.activeIndex ?? 0
+                  (swiper as SwiperType).realIndex ?? swiper.activeIndex ?? 0,
                 );
               }}
               onSlideChange={(swiper) =>
                 setActiveIndex(
-                  (swiper as SwiperType).realIndex ?? swiper.activeIndex
+                  (swiper as SwiperType).realIndex ?? swiper.activeIndex,
                 )
               }
               className="mask"
             >
               {images.map((src) => (
                 <SwiperSlide key={src}>
-                  <div className="relative w-full h-[500px] sm:h-[460px] md:h-[420px]">
+                  <div className="relative h-[500px] w-full sm:h-[460px] md:h-[420px]">
                     <Image
                       src={src}
                       alt="Property image"
                       fill
                       priority
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 800px"
-                      className="object-cover rounded-xl"
+                      className="rounded-xl object-cover"
                     />
                   </div>
                 </SwiperSlide>
@@ -87,7 +88,7 @@ const StayPage = () => {
             </SwiperComponent>
           </div>
 
-          <div className="p-4 flex items-center justify-center gap-2 sm:gap-3 overflow-hidden mask">
+          <div className="mask flex items-center justify-center gap-2 overflow-hidden p-4 sm:gap-3">
             {visibleIndices.map((idx) => {
               const img = images[idx];
               const isActive = idx === activeIndex;
@@ -98,7 +99,7 @@ const StayPage = () => {
                   aria-label={`Go to image ${idx + 1}`}
                   aria-selected={isActive}
                   onClick={() => swiperRef.current?.slideToLoop?.(idx)}
-                  className={`group relative w-20 h-20 sm:w-28 md:h-24 md:w-32 rounded-lg overflow-hidden ring-2 transition focus:outline-none focus-visible:ring-[#009669]/70 ${
+                  className={`group relative h-20 w-20 overflow-hidden rounded-lg ring-2 transition focus:outline-none focus-visible:ring-[#009669]/70 sm:w-28 md:h-24 md:w-32 ${
                     isActive
                       ? "ring-[#009669]"
                       : "ring-transparent hover:ring-[#009669]/50"

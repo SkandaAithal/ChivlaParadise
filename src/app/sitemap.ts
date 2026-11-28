@@ -1,6 +1,7 @@
 // app/sitemap.ts
-import { BASE_URL } from "@/lib/contants";
+
 import type { MetadataRoute } from "next";
+import { BASE_URL } from "@/lib/contants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = BASE_URL || "";
