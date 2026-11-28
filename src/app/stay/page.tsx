@@ -34,12 +34,12 @@ const StayPage = () => {
         <FloatingPaths position={1} />
         <FloatingPaths position={-4} />
       </div>
-      <div className="layout min-h-screen bg-gradient-to-bl from-yellow-200 via-yellow-50 via-50% to-white !pt-28">
+      <div className="layout pt-page min-h-screen bg-gradient-to-bl from-yellow-200 via-yellow-50 via-50% to-white">
         <h1 className="mx-auto mb-6 w-fit translate-y-5 bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text text-center text-4xl font-semibold text-transparent drop-shadow-2xl lg:text-5xl">
           Stay at Chivla Paradise
         </h1>
 
-        <div className="mx-auto w-full max-w-5xl !pt-8">
+        <div className="mx-auto w-full max-w-5xl pt-8">
           <div className="relative">
             <SwiperComponent
               slidesPerView={1.3}

@@ -93,8 +93,8 @@ const ContactForm = () => {
     toast.error("Please fill all the fields and try again.");
 
   return (
-    <Card className="border-none bg-[#fffff9] text-black shadow-2xl [--background:#fffff9]">
-      <CardContent className="px-8 py-4">
+    <Card className="border-none bg-[#fffff9] py-0 text-black shadow-2xl [--background:#fffff9]">
+      <CardContent className="p-5 sm:p-8">
         <Suspense fallback={null}>
           <SubmitSuccessToast />
         </Suspense>

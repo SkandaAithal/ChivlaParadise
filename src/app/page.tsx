@@ -53,7 +53,7 @@ export default function Home() {
       <ScrollToOnLoad />
       <HeroBanner />
       <section className="bg-gradient-to-br from-emerald-100 via-emerald-50/5 to-white">
-        <section id="retreat" className="px-4 py-16">
+        <section id="retreat" className="layout">
           <div className="mx-auto max-w-4xl">
             <h2 className="mb-6 bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text text-3xl font-semibold text-transparent drop-shadow-2xl md:text-4xl lg:text-5xl">
               Disconnect to Reconnect: A Beachside Retreat in Malvan
@@ -149,8 +149,8 @@ export default function Home() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="relative !my-0 flex-1 overflow-y-auto">
-            <div className="px-4 pt-8 pb-8 md:px-6 lg:px-10 lg:pt-40">
+          <div className="relative flex-1 overflow-y-auto">
+            <div className="px-gutter py-section lg:pt-40">
               <Image
                 src="/beach-bg.png"
                 alt="about us"
@@ -217,7 +217,7 @@ export default function Home() {
                   Amenities
                 </h1>
 
-                <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-2 lg:grid-cols-3 lg:gap-6 lg:px-4">
+                <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
                   <div className="transform rounded-xl border border-gray-100 bg-white p-4 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:p-6">
                     <div className="flex flex-col items-center text-center">
                       <div className="mb-3 rounded-full bg-gradient-to-br from-orange-50 to-orange-100 p-3 lg:mb-4 lg:p-4">
@@ -332,7 +332,7 @@ export default function Home() {
               </div>
             </div>
             <div>
-              <div className="mx-auto mb-6 flex w-fit items-center justify-center gap-1">
+              <div className="px-gutter mx-auto mb-6 flex w-fit items-center justify-center gap-1">
                 <h1 className="mx-auto mb-6 w-fit translate-y-5 bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text text-center text-2xl font-semibold text-transparent drop-shadow-2xl sm:text-3xl md:text-4xl lg:text-5xl">
                   Rooms at
                 </h1>
@@ -345,7 +345,7 @@ export default function Home() {
                 />
               </div>
 
-              <div className="mx-auto mb-8 max-w-4xl text-center text-base font-semibold sm:text-lg">
+              <div className="px-gutter mx-auto mb-8 max-w-4xl text-center text-base font-semibold sm:text-lg">
                 Choose between our Sea View Room, offering breathtaking vistas
                 of the ocean, and our Standard Room, a cozy retreat with all the
                 comforts you need for a peaceful stay.{" "}
@@ -370,8 +370,8 @@ export default function Home() {
                 ))}
               </Scroller>
             </div>
-            <div className="mt-8">
-              <div className="mx-auto mb-6 flex w-fit items-center justify-center gap-1">
+            <div className="py-section">
+              <div className="px-gutter mx-auto mb-6 flex w-fit items-center justify-center gap-1">
                 <Image
                   src="/chivla-paradise-logo.png"
                   alt="Chivla Paradise"
@@ -383,7 +383,7 @@ export default function Home() {
                   Restaurant
                 </h1>
               </div>
-              <p className="mx-auto mb-8 max-w-4xl text-center text-base font-semibold sm:text-lg">
+              <p className="px-gutter mx-auto mb-8 max-w-4xl text-center text-base font-semibold sm:text-lg">
                 The food we serve at Chivla Paradise is authentic Malvani
                 cuisine and has been carefully crafted. We only use fresh fish
                 and ingredients, and are happy to cater to different dietary
@@ -409,17 +409,17 @@ export default function Home() {
       <section className="bg-gradient-to-br from-white to-orange-100">
         <section className="relative" id="gallery">
           <div className="layout overflow-hidden">
-            <h1 className="mx-auto mb-4 w-fit bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text px-4 text-center text-2xl font-semibold text-transparent drop-shadow-2xl sm:mb-6 sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="mx-auto mb-4 w-fit bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text text-center text-2xl font-semibold text-transparent drop-shadow-2xl sm:mb-6 sm:text-3xl md:text-4xl lg:text-5xl">
               Our Gallery
             </h1>
-            <p className="mx-auto my-6 max-w-4xl px-4 text-center text-sm font-semibold sm:my-8 sm:text-base md:my-10 md:text-lg">
+            <p className="mx-auto my-6 max-w-4xl text-center text-sm font-semibold sm:my-8 sm:text-base md:my-10 md:text-lg">
               Chivla Paradise rests at the edge of the beach, where rustic charm
               blends with the rhythm of the waves. From sunrise to starlit
               skies, our gallery reflects the beauty and serenity of this
               seaside escape.
             </p>
 
-            <div className="gallery grid place-content-center px-2 sm:px-4">
+            <div className="gallery grid place-content-center">
               {HONEYCOMB_IMAGES.map((image) => (
                 <Image
                   src={image}
@@ -448,7 +448,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="experiences" className="min-h-screen px-4 py-16">
+        <section id="experiences" className="layout min-h-screen">
           <div className="mx-auto max-w-7xl">
             {/* Header */}
             <div className="mb-12 text-center">
@@ -747,7 +747,7 @@ export default function Home() {
             </div>
 
             <div className="mt-12 text-center">
-              <div className="mx-auto max-w-2xl rounded-2xl bg-white p-8 shadow-lg">
+              <div className="mx-auto max-w-2xl rounded-2xl bg-white p-6 shadow-lg sm:p-8">
                 <h3 className="mb-4 text-2xl font-semibold text-gray-800">
                   Ready to Experience Paradise?
                 </h3>

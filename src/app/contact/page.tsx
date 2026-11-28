@@ -18,7 +18,7 @@ const ContactPage = () => {
       <div className="absolute inset-0 min-h-screen translate-y-20 overflow-hidden md:translate-y-0">
         <FloatingPaths position={0} className="text-green-800" />
       </div>
-      <div className="layout relative z-20 min-h-screen !pt-28 text-white md:!pt-32">
+      <div className="layout pt-page relative z-20 min-h-screen text-white">
         <div className="mx-auto max-w-7xl">
           <h1 className="mb-6 bg-gradient-to-r from-green-900 to-[#009669] bg-clip-text text-center text-4xl font-semibold text-transparent drop-shadow-2xl lg:text-5xl">
             Get in Touch
@@ -28,7 +28,7 @@ const ContactPage = () => {
             booking requests, and the Chivla Paradise team will be delighted to
             assist you promptly.
           </p>
-          <div className="fade-in grid grid-cols-1 gap-8 !pb-20 md:grid-cols-2">
+          <div className="fade-in grid grid-cols-1 gap-8 md:grid-cols-2">
             <ContactForm />
             <div className="space-y-10">
               <div>

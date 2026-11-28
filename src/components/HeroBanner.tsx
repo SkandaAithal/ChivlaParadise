@@ -18,7 +18,7 @@ const HeroBanner = () => {
         <FloatingPaths position={1} />
         <FloatingPaths position={-1} />
       </div>
-      <div className="layout grid grid-cols-1 place-content-center gap-10 bg-gradient-to-tr from-yellow-200 via-yellow-50 via-50% to-white !pt-28 !pb-20 md:gap-14">
+      <div className="layout pt-page grid grid-cols-1 place-content-center gap-10 bg-gradient-to-tr from-yellow-200 via-yellow-50 via-50% to-white md:gap-14">
         <div className="relative z-10 flex flex-col items-center justify-center">
           <h1 className="text-center text-5xl font-semibold drop-shadow-2xl lg:text-6xl">
             {"Chivla Paradise".split(" ").map((word, wordIndex) => (
@@ -49,7 +49,7 @@ const HeroBanner = () => {
           </p>
 
           <div className="mt-8">
-            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-2 lg:grid-cols-4 lg:gap-4 lg:px-4">
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
               <Link
                 href="#retreat"
                 className="transform rounded-xl border border-gray-100 bg-white p-4 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"

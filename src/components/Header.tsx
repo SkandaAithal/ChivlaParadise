@@ -271,7 +271,7 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 z-50 w-full">
-      <nav className="relative z-10 flex w-full items-center justify-between rounded-b-4xl border border-white/30 bg-white px-8 shadow-lg">
+      <nav className="px-gutter relative z-10 flex w-full items-center justify-between rounded-b-4xl border border-white/30 bg-white shadow-lg">
         <Link href="/" className="pb-2">
           <Image
             src="/chivla-paradise-logo.png"
@@ -355,7 +355,7 @@ const Header = () => {
             }}
           >
             <motion.div
-              className="space-y-2 px-8 py-6"
+              className="px-gutter space-y-2 py-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{
